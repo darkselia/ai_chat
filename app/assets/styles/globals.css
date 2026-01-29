@@ -17,7 +17,7 @@
     --color-on-primary: #f5f7ff;
 
     --color-secondary: #183768;
-    --color-secondary-lighten: #183768;
+    --color-secondary-lighten: #1e4c9a;
     --color-secondary-darken: #072e6a;
     --color-on-secondary: #f5f7ff;
 
@@ -26,6 +26,8 @@
     --radius-xl: 32px;
     --radius-lg: 28px;
     --radius-md: 24px;
+    --radius-sm: 20px;
+    --radius-xs: 16px;
     --radius-pill: 999px;
 
     --shadow-shell: 0 24px 120px rgba(1, 15, 54, 0.55);

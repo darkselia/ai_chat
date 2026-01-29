@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
-import IconMessageCircle from '~/components/IconMessageCircle.vue'
+import IconMessageCircle from '~/components/icons/IconMessageCircle.vue'
 import ChatMessage from '~/components/ChatMessage.vue'
 import { promptLengthLimit } from '~/shared/constants'
-import IconMic from '~/components/IconMic.vue'
+import IconMic from '~/components/icons/IconMic.vue'
+import IconArrowRight from "~/components/icons/IconArrowRight.vue";
 
 type ChatRole = 'user' | 'assistant'
 
@@ -118,8 +119,8 @@ async function sendMessage() {
           <div v-if="isLoading" class="loading-line" role="status" aria-live="polite" />
         </transition>
         <form class="composer-form" @submit.prevent="sendMessage">
-          <button type="button" class="voice composer-button" title="Voice input" :disabled="isLoading">
-            <IconMic />
+          <button type="button" class="composer-button" title="Voice input" :disabled="isLoading">
+            <IconMic class="composer-icon"/>
           </button>
           <input
             v-model="messageInput"
@@ -131,7 +132,7 @@ async function sendMessage() {
             aria-label="Message"
           />
           <button type="submit" class="send composer-button" :disabled="isLoading || !messageInput.trim()">
-            <IconArrowRight />
+            <IconArrowRight class="composer-icon" />
           </button>
         </form>
       </div>
@@ -140,9 +141,6 @@ async function sendMessage() {
 
 <style scoped>
 .chat-shell {
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -175,8 +173,8 @@ async function sendMessage() {
 }
 
 .hero-subtitle {
-  margin: 0 0 4px;
-  font-size: 24px;
+  margin: 16px 0;
+  font-size: 32px;
   font-weight: 500;
 }
 
@@ -259,9 +257,8 @@ async function sendMessage() {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--color-surface-variant);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-secondary-lighten);
+  border-radius: var(--radius-xs);
   padding: 6px 6px 6px 14px;
 }
 
@@ -274,18 +271,22 @@ async function sendMessage() {
   outline: none;
 }
 
-.send {
+.composer-form .send {
   background: var(--color-primary);
+}
+
+.composer-icon{
   color: var(--color-on-primary);
+  width: 32px;
+  height: 32px;
 }
 
 .composer-button {
-  border: none;
   background: transparent;
-  color: var(--color-on-surface);
+  border: none;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -319,10 +320,6 @@ async function sendMessage() {
   .chat-shell {
     padding: 32px;
     border-radius: var(--radius-md);
-  }
-
-  .chat-card {
-    padding: 24px;
   }
 }
 
