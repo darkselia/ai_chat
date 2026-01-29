@@ -1,0 +1,1 @@
+export const promptLengthLimit=500
