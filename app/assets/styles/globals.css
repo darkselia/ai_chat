@@ -1,0 +1,43 @@
+/* Global design tokens */
+
+:root {
+
+    --color-background: #041a51;
+    --color-background-lighten: #183768;
+    --color-background-darken: #072e6a;
+    --color-on-background: #f5f7ff;
+
+    --color-surface: #061742B3;
+    --color-surface-variant: rgba(3, 12, 41, 0.95);
+    --color-on-surface: rgba(245, 247, 255, 0.8);
+
+    --color-primary: #4c7dff;
+    --color-primary-lighten: #75a7ff;
+    --color-primary-darken: #255aff;
+    --color-on-primary: #f5f7ff;
+
+    --color-secondary: #183768;
+    --color-secondary-lighten: #183768;
+    --color-secondary-darken: #072e6a;
+    --color-on-secondary: #f5f7ff;
+
+    --color-loading-track: rgba(255, 255, 255, 0.12);
+
+    --radius-xl: 32px;
+    --radius-lg: 28px;
+    --radius-md: 24px;
+    --radius-pill: 999px;
+
+    --shadow-shell: 0 24px 120px rgba(1, 15, 54, 0.55);
+    --shadow-message: 0 10px 30px rgba(5, 11, 32, 0.45);
+}
+
+html, body{
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    background: var(--color-background);
+    color: var(--color-on-background);
+}
