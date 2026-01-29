@@ -21,9 +21,9 @@ async function getAIAnswer(trimRequest: string, event: any) {
             .env
             .AI
             .run(
-                '@cf/openai/gpt-oss-20b666',
+                '@cf/openai/gpt-oss-20b',
                 {
-                    instructions: 'You are a helpfully assistant.',
+                    instructions: 'You are a helpfully assistant. DO NOT write roles.',
                     input: trimRequest
                 }
             )
@@ -34,8 +34,9 @@ async function getAIAnswer(trimRequest: string, event: any) {
         })
     }
 
-    const status = response?.statusCode
-    if (response?.error || (status !== 200)) {
+    const status = response?.status
+    console.log('AI response status:', status)
+    if (response?.error || (status !== 'completed')) {
         throw createError({
             statusCode: status ?? 500,
             statusMessage: response?.message ?? 'AI request failed'
