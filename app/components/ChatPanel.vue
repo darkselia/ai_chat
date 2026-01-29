@@ -2,8 +2,8 @@
 import { nextTick, ref } from 'vue'
 import IconMessageCircle from '~/components/icons/IconMessageCircle.vue'
 import ChatMessage from '~/components/ChatMessage.vue'
+import VoiceInputButton from '~/components/VoiceInputButton.vue'
 import { promptLengthLimit } from '~/shared/constants'
-import IconMic from '~/components/icons/IconMic.vue'
 import IconArrowRight from "~/components/icons/IconArrowRight.vue";
 
 type ChatRole = 'user' | 'assistant'
@@ -31,6 +31,16 @@ const suggestions = [
 
 function onSelectSuggestion(suggestion: string) {
   messageInput.value = suggestion
+}
+
+function onVoiceResult(transcript: string) {
+  const baseText = messageInput.value
+  const spacer = baseText && !baseText.endsWith(' ') ? ' ' : ''
+  messageInput.value = `${baseText}${spacer}${transcript}`
+}
+
+function onVoiceError(error: string) {
+  console.warn('Voice input error', error)
 }
 
 async function scrollToBottom() {
@@ -119,9 +129,7 @@ async function sendMessage() {
           <div v-if="isLoading" class="loading-line" role="status" aria-live="polite" />
         </transition>
         <form class="composer-form" @submit.prevent="sendMessage">
-          <button type="button" class="composer-button" title="Voice input" :disabled="isLoading">
-            <IconMic class="composer-icon"/>
-          </button>
+          <VoiceInputButton :disabled="isLoading" @result="onVoiceResult" @error="onVoiceError" />
           <input
             v-model="messageInput"
             class="composer-input"
@@ -298,10 +306,6 @@ async function sendMessage() {
   cursor: not-allowed;
 }
 
-.voice:hover {
-  background: var(--color-surface);
-}
-
 .send:hover {
   background: rgba(255, 255, 255, 0.08);
 }
@@ -327,26 +331,8 @@ async function sendMessage() {
   .chat-shell {
     padding: 24px;
   }
-
-  .composer-form {
-    flex-direction: column;
-    align-items: stretch;
-    border-radius: var(--radius-md);
-    gap: 8px;
-  }
-
   .composer-input {
     width: 100%;
-  }
-
-  .composer-button {
-    width: 100%;
-    border-radius: 16px;
-    height: 48px;
-  }
-
-  .messages {
-    max-height: none;
   }
 }
 </style>
